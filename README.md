@@ -38,6 +38,35 @@ server needs them.
 
 ## Install
 
+Pick one way: the apt repository (Debian, Ubuntu), the AUR (Arch), or the
+install script (any distribution with systemd).
+
+### Debian and Ubuntu (apt)
+
+```sh
+curl -fsSL https://zabovv.github.io/IronHold-Hosting/ironhold.gpg | sudo tee /usr/share/keyrings/ironhold.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/ironhold.gpg] https://zabovv.github.io/IronHold-Hosting stable main" | sudo tee /etc/apt/sources.list.d/ironhold.list
+sudo apt update
+sudo apt install ironhold
+```
+
+apt installs the dependencies (CA certificates and the 32-bit C libraries
+SteamCMD needs), creates the `ironhold` user, `/var/lib/ironhold` and
+`/etc/ironhold/ironhold.toml`, then enables and starts the service. The
+repository is signed: apt refuses packages that do not match the key.
+
+### Arch Linux (AUR)
+
+Enable the `multilib` repository in `/etc/pacman.conf` (SteamCMD's 32-bit
+libraries come from it), then with an AUR helper:
+
+```sh
+yay -S ironhold-bin
+sudo systemctl enable --now ironhold
+```
+
+### Any distribution: the install script
+
 ```sh
 curl -fsSL https://github.com/ZaBovv/IronHold-Hosting/releases/latest/download/install.sh | sudo sh -s -- --start
 ```
@@ -120,7 +149,12 @@ Publish each game server's port as well. The setup code is in the volume:
 
 ## Update
 
-**From the panel (recommended).** Settings, card **Panel updates**: Ironhold
+**apt:** `sudo apt update && sudo apt upgrade`. **AUR:** `yay -Syu`. The
+package restarts the daemon; game servers keep running. In an install made
+by a package manager the panel's self-update is off and the Panel updates
+card shows this command instead.
+
+**Install script or Docker: from the panel (recommended).** Settings, card **Panel updates**: Ironhold
 checks for a newer signed release every 24 hours (or when you ask),
 downloads it, verifies its signature and hands the running game servers over
 to the new version without stopping them. If the new version does not start
@@ -142,6 +176,11 @@ Stopping or restarting the service leaves the game servers running;
 recreate the container with the same volume.
 
 ## Uninstall
+
+**apt:** `sudo apt remove ironhold`. **AUR:** `yay -R ironhold-bin`. Both
+keep `/var/lib/ironhold` and the `ironhold` user.
+
+**Install script:**
 
 ```sh
 sudo systemctl disable --now ironhold
