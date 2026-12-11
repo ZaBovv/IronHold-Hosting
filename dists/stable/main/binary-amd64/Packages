@@ -1,0 +1,29 @@
+Package: ironhold
+Version: 0.9.7
+Architecture: amd64
+Maintainer: ZaBovv <63341600+ZaBovv@users.noreply.github.com>
+Installed-Size: 78073
+Depends: ca-certificates, lib32gcc-s1, lib32stdc++6, systemd
+Section: admin
+Priority: optional
+Homepage: https://github.com/ZaBovv/IronHold-Hosting
+Description: game-server manager with a web panel
+ Ironhold runs Minecraft and other game servers with backups, schedules, updates and metrics.
+Filename: pool/main/i/ironhold/ironhold_0.9.7_amd64.deb
+Size: 31885276
+SHA256: b730ef95d655378236a2f383cf7f4fc721d473638bdf05cfe2b3dbe41bbdf7d9
+
+Package: ironhold
+Version: 0.9.6
+Architecture: amd64
+Maintainer: ZaBovv <63341600+ZaBovv@users.noreply.github.com>
+Installed-Size: 77745
+Depends: ca-certificates, lib32gcc-s1, lib32stdc++6, systemd
+Section: admin
+Priority: optional
+Homepage: https://github.com/ZaBovv/IronHold-Hosting
+Description: game-server manager with a web panel
+ Ironhold runs Minecraft and other game servers with backups, schedules, updates and metrics.
+Filename: pool/main/i/ironhold/ironhold_0.9.6_amd64.deb
+Size: 31769684
+SHA256: 5ed71fcb3f7842492efa60d3e60cd13a0363603cd3a85a106c6d07dcdf612aad
