@@ -1,5 +1,11 @@
 # IronHold-Hosting
 
+## Working branch
+
+- **Always work on the main branch, `main`** (owner's rule, 2026-12-26): commit and push there, no new branches
+  or pull requests unless the owner asks. Never force-push.
+- `gh-pages` holds the package repository and is written by the release workflow: do not edit it by hand.
+
 ## GitHub Actions
 
 - **No workflow starts on a commit** (owner's rule, 2026-12-26): no `push` on branches, no `pull_request`. They
